@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Transactions | AuditGuard AI{% endblock %}{% block page_title %}Transactions{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Transaction register</h1><p class="muted">Search and inspect imported financial records.</p></div><a class="btn btn-primary" href="{{ url_for('import_file') }}">＋ Import file</a></div>
+<form class="searchbar mb-3"><input name="q" value="{{ q }}" placeholder="Search reference, supplier or invoice number"><button class="btn btn-dark">Search</button>{% if q %}<a href="{{ url_for('transactions') }}" class="btn btn-light">Clear</a>{% endif %}</form>
+<div class="panel"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>REFERENCE</th><th>SUPPLIER</th><th>INVOICE NO.</th><th>INVOICE AMOUNT</th><th>PAYMENT AMOUNT</th><th>REVIEW STATUS</th><th></th></tr></thead><tbody>
+{% for t in rows %}<tr><td><a class="table-link" href="{{ url_for('transaction_detail',txn_id=t.id) }}">{{ t.transaction_ref }}</a></td><td>{{ t.supplier }}</td><td>{{ t.invoice_number }}</td><td>Rs. {{ "{:,.2f}".format(t.invoice_amount) }}</td><td>Rs. {{ "{:,.2f}".format(t.payment_amount) }}</td><td><span class="pill">{{ t.status }}</span></td><td><a href="{{ url_for('transaction_detail',txn_id=t.id) }}" class="text-link">Review →</a></td></tr>{% else %}<tr><td colspan="7" class="empty">No matching transactions.</td></tr>{% endfor %}
+</tbody></table></div><div class="panel-foot">{{ rows|length }} record(s) displayed</div></div>
+{% endblock %}

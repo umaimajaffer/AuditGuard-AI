@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Documents | AuditGuard AI{% endblock %}{% block page_title %}Document verification{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Supporting documents</h1><p class="muted">Attach evidence to a transaction and update its document checklist.</p></div></div>
+<div class="panel p-4 mb-3"><h5>Upload a document</h5><form method="post" enctype="multipart/form-data" class="row g-3 align-items-end">
+<div class="col-md-4"><label class="form-label">Transaction</label><select class="form-select" name="transaction_id" required>{% for t in rows %}<option value="{{ t.id }}">{{ t.transaction_ref }} — {{ t.supplier }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label">Document type</label><select class="form-select" name="doc_type"><option value="invoice">Invoice</option><option value="receipt">Receipt</option><option value="approval">Approval</option><option value="purchase_order">Purchase order</option><option value="proof_of_payment">Proof of payment</option></select></div>
+<div class="col-md-3"><label class="form-label">File (PDF or image)</label><input class="form-control" type="file" name="document" accept=".pdf,.png,.jpg,.jpeg,.webp" required></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Upload</button></div></form><small class="muted d-block mt-2">Maximum upload size: 12 MB. Optional OCR requires Tesseract (and Poppler for PDFs).</small></div>
+{% if ocr_preview %}<div class="panel p-3 mb-3"><b>OCR text preview — verify manually</b><pre class="ocr-preview">{{ ocr_preview }}</pre></div>{% endif %}
+<div class="panel"><div class="panel-heading"><div><h5>Evidence checklist status</h5><p>Presence recorded by document type</p></div></div><div class="table-responsive"><table class="table"><thead><tr><th>TRANSACTION</th><th>REQUIRED</th><th>RECORDED AS UPLOADED</th><th>STATUS</th></tr></thead><tbody>
+{% for t in rows %}<tr><td><b>{{ t.transaction_ref }}</b><small class="d-block muted">{{ t.supplier }}</small></td><td>{{ t.required_docs.replace(',', ', ') }}</td><td>{{ (t.uploaded_docs or '—').replace(',', ', ') }}</td><td>{% set missing = (t.required_docs or '').split(',')|reject('in', (t.uploaded_docs or '').split(','))|list %}{% if missing %}<span class="tag-warning">Needs review</span>{% else %}<span class="tag-success">Recorded complete</span>{% endif %}</td></tr>{% else %}<tr><td colspan="4" class="empty">No transactions available.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

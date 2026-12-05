@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Import | AuditGuard AI{% endblock %}{% block page_title %}Import transactions{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Import transaction data</h1><p class="muted">Upload a CSV or Excel file to add records to your review workspace.</p></div></div>
+<div class="row g-3"><div class="col-lg-7"><div class="panel p-4"><h5>Upload file</h5><p class="muted">Supported formats: .csv, .xlsx, .xls</p>
+<form method="post" enctype="multipart/form-data"><div class="upload-zone"><div class="upload-symbol">⇧</div><h6>Choose your transaction file</h6><p class="muted">Select a file from your device</p><input type="file" name="file" class="form-control" accept=".csv,.xlsx,.xls" required></div><button class="btn btn-primary mt-3">Import and run checks →</button></form>
+</div></div><div class="col-lg-5"><div class="panel p-4"><h5>Expected columns</h5><p class="muted">Use these column names in your spreadsheet.</p><ul class="field-list"><li><b>supplier</b><span>Required</span></li><li><b>invoice_number</b><span>Required</span></li><li>transaction_ref</li><li>invoice_date</li><li>invoice_amount</li><li>payment_amount</li><li>payment_date</li><li>payment_reference</li><li>required_docs</li></ul><a class="btn btn-outline-primary w-100 mt-3" href="{{ url_for('static',filename='sample_transactions.csv') }}">Download sample CSV ↓</a></div></div></div>
+<div class="notice mt-3">Importing a file adds its rows to the current database. Use the demo reset command from the README if you want to restore the original sample dataset.</div>
+{% endblock %}

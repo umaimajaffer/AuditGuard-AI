@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Reports | AuditGuard AI{% endblock %}{% block page_title %}Audit-support reports{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Consolidated audit report</h1><p class="muted">A traceable summary of duplicate candidates, unusual records, missing evidence and mismatches.</p></div><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{{ url_for('export_csv') }}">↓ CSV</a><a class="btn btn-primary" href="{{ url_for('export_pdf') }}">↓ Download PDF</a></div></div>
+<div class="panel"><div class="panel-heading"><div><h5>Exception summary</h5><p>{{ rows|length }} alert item(s) included</p></div></div><div class="table-responsive"><table class="table"><thead><tr><th>REFERENCE</th><th>CATEGORY</th><th>REASON</th><th>REVIEW STATUS</th></tr></thead><tbody>{% for a in rows %}<tr><td>{{ a.transaction.transaction_ref }}</td><td>{{ a.category }}</td><td>{{ a.reason }}</td><td>{{ a.transaction.status }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No exceptions to report.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="notice mt-3">This report is an audit-support document and does not replace formal audit procedures or professional judgment.</div>
+{% endblock %}

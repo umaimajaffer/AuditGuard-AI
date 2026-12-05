@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Sign in | AuditGuard AI{% endblock %}
+{% block auth_content %}
+<div class="login-page"><div class="login-card">
+  <div class="brand login-brand"><span class="brand-mark">A</span><span>AuditGuard <small>AI</small></span></div>
+  <span class="eyebrow">FINANCIAL REVIEW PLATFORM</span><h1>Welcome back</h1><p class="muted">Sign in to access your audit workspace.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+  <form method="post"><label>Username</label><input class="form-control" name="username" placeholder="Enter username" required><label class="mt-3">Password</label><input class="form-control" type="password" name="password" placeholder="Enter password" required><button class="btn btn-primary w-100 mt-4">Sign in <span>→</span></button></form>
+  <div class="demo-hint"><b>Demo access</b><br>Username: admin &nbsp;·&nbsp; Password: admin123</div>
+  <small class="muted">Academic prototype · Sample data only</small>
+</div></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Dashboard | AuditGuard AI{% endblock %}{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h1>Good day, {{ session.get('username') }}.</h1><p class="muted">Here is the current summary of your financial review workspace.</p></div><a class="btn btn-primary" href="{{ url_for('import_file') }}">＋ Import transactions</a></div>
+<div class="row g-3 metric-row">
+  <div class="col-md-3"><div class="metric-card"><div class="metric-top"><span>Total transactions</span><span class="metric-icon blue">▤</span></div><div class="metric-value">{{ total }}</div><small>Records in workspace</small></div></div>
+  <div class="col-md-3"><div class="metric-card"><div class="metric-top"><span>Review alerts</span><span class="metric-icon amber">⚑</span></div><div class="metric-value">{{ alerts }}</div><small>Items requiring attention</small></div></div>
+  <div class="col-md-3"><div class="metric-card"><div class="metric-top"><span>High priority</span><span class="metric-icon red">!</span></div><div class="metric-value">{{ high }}</div><small>High-severity indicators</small></div></div>
+  <div class="col-md-3"><div class="metric-card"><div class="metric-top"><span>Missing evidence</span><span class="metric-icon purple">▧</span></div><div class="metric-value">{{ missing }}</div><small>Document checklist gaps</small></div></div>
+</div>
+<div class="row g-3 mt-1">
+ <div class="col-lg-8"><div class="panel h-100"><div class="panel-heading"><div><h5>Recent transactions</h5><p>Latest records added to the workspace</p></div><a href="{{ url_for('transactions') }}">View all →</a></div>
+ <div class="table-responsive"><table class="table align-middle"><thead><tr><th>REFERENCE</th><th>SUPPLIER</th><th>INVOICE</th><th>PAYMENT</th><th>STATUS</th></tr></thead><tbody>
+ {% for t in recent %}<tr><td><a class="table-link" href="{{ url_for('transaction_detail',txn_id=t.id) }}">{{ t.transaction_ref }}</a></td><td>{{ t.supplier }}</td><td>{{ t.invoice_number }}</td><td>Rs. {{ "{:,.0f}".format(t.payment_amount) }}</td><td><span class="pill">{{ t.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">No transactions yet.</td></tr>{% endfor %}
+ </tbody></table></div></div></div>
+ <div class="col-lg-4"><div class="panel h-100"><div class="panel-heading"><div><h5>Review workflow</h5><p>Six stages of the AuditGuard process</p></div></div>
+ {% for n,label,desc in [(1,'Import','Add transaction records'),(2,'Extract','Read invoice information'),(3,'Compare','Match invoice and payment'),(4,'Screen','Identify unusual entries'),(5,'Verify evidence','Check required documents'),(6,'Report','Export review findings')] %}
+ <div class="workflow-item"><span>{{ n }}</span><div><b>{{ label }}</b><small>{{ desc }}</small></div>{% if n==6 %}<span class="ms-auto text-success">✓</span>{% endif %}</div>{% endfor %}
+ </div></div>
+</div>
+<div class="notice mt-3"><b>Important:</b> A flagged record is an exception for human review, not a confirmed fraud finding. Review supporting evidence before recording a conclusion.</div>
+{% endblock %}
